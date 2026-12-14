@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Atharv (Arthur) Raturi</title>
+<meta name="claude:search" content="A personal portfolio website for a data scientist and AI engineer. It shows five projects with real figures from each, a piano roll, a chart, generated digits and sample agent output, followed by a work history and a contact section. Clean black-and-white résumé site with one green accent.">
 <meta name="description" content="Atharv (Arthur) Raturi is a data scientist in the Bay Area building ML systems end to end: LLM agents on AWS, forecasting and optimization models, and research on quantum-hardware neural networks.">
 <meta property="og:title" content="Atharv (Arthur) Raturi">
 <meta property="og:description" content="Data scientist building ML systems end to end, from the math to the deploy.">
@@ -142,6 +143,10 @@ figcaption b { color: var(--ink-2); font-weight: 500; }
 .rec p { margin: 0; color: var(--ink-2); line-height: 1.6; }
 .rec .why { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
 
+.roll { width: 100%; }
+.roll svg { width: 100%; height: auto; display: block; }
+.roll .lbl { font-family: var(--mono); font-size: 9px; fill: var(--ink-3); }
+
 /* Experience */
 .roles { list-style: none; margin: 0; padding: 0; }
 .roles li { display: grid; grid-template-columns: 120px minmax(0, 1.1fr) minmax(0, 1.4fr); gap: 24px; padding-block: 18px; border-bottom: 1px solid var(--line); font-size: 15px; align-items: baseline; }
@@ -195,7 +200,7 @@ figcaption b { color: var(--ink-2); font-weight: 500; }
     <div class="wrap">
       <div>
         <h1 class="statement">I build ML systems end to end, <span>from the math to the deploy.</span></h1>
-        <p>I'm a data scientist in the Bay Area with a master's in analytics from UC Berkeley and a degree in mathematics. Recently that has meant LLM agents on AWS, forecasting and staffing models, and research on neural networks shaped by quantum hardware.</p>
+        <p>I'm a data scientist in the Bay Area with a master's in analytics from UC Berkeley and a degree in mathematics. Lately that means LLM agents (one that produces music from plain-English requests, one that reviews contracts on AWS), forecasting and staffing models, and research on neural networks shaped by quantum hardware.</p>
         <div class="cta">
           <a class="btn solid" href="#work">See the work</a>
           <a class="btn" href="https://github.com/Atharv-R" target="_blank" rel="noopener">GitHub</a>
@@ -210,14 +215,280 @@ figcaption b { color: var(--ink-2); font-weight: 500; }
         <div><dt>Before</dt><dd>TSS Rhea · Omnium CPG · DoubleLand</dd></div>
         <div><dt>Research</dt><dd>Boltzmann machines on D-Wave hardware, UC Berkeley</dd></div>
         <div><dt>Education</dt><dd>MS Analytics, UC Berkeley · BSc Mathematics, Delhi</dd></div>
-        <div><dt>Looking for</dt><dd>Data science, ML and AI engineering roles</dd></div>
+        <div><dt>Looking for</dt><dd>AI engineering, ML and data science roles</dd></div>
       </dl>
     </div>
   </section>
 
   <section class="sec" id="work">
     <div class="wrap">
-      <div class="sec-head"><h2>Selected work</h2><span>4 projects</span></div>
+      <div class="sec-head"><h2>Selected work</h2><span>5 projects</span></div>
+
+      <article class="project">
+        <div>
+          <div class="meta"><span>2026 · in progress</span><span>·</span><span>LLM agent</span></div>
+          <h3>Staccato</h3>
+          <p class="result">An AI music producer you talk to. Describe a song, then shape it in plain English. A free local model gets <b>90% of 99 test prompts right</b>, against 82% for a no-LLM baseline.</p>
+          <ul>
+            <li>Each message, the agent picks one step (make, change, undo, ask or answer) as schema-constrained JSON, and code carries it out, so every song it plays has passed the theory checks.</li>
+            <li>A planner writes a song plan and seven music-theory verifiers check it. Failures go back to the model, and code fixes for the mistakes small models make lifted success from 73% to 90%.</li>
+            <li>A reviser edits songs with small JSON Patches: 95% of 21 test changes succeed, and only the clips that change are rebuilt.</li>
+            <li>In a blind listening test (one listener, me), the model's melodies beat the code's on 13 of 14 songs.</li>
+          </ul>
+          <p class="stack">Python · Ollama (Qwen 3.5 9B) · Pydantic · MCP · FastAPI · FluidSynth</p>
+          <div class="links"><a href="https://atharv-r.github.io/staccato/" target="_blank" rel="noopener">Listen to the gallery</a><a href="https://github.com/Atharv-R/staccato" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+        <figure>
+          <div class="plate"><div class="roll"><svg viewBox="0 0 420 260" role="img" aria-label="Piano roll of the Staccato song Rainy Window: the end of the B section and the start of the chorus, with melody, chords, bass and drums">
+<line x1="8.0" y1="26" x2="8.0" y2="230" stroke="var(--line)" stroke-width="1"/>
+<line x1="41.7" y1="26" x2="41.7" y2="230" stroke="var(--line)" stroke-width="0.5"/>
+<line x1="75.3" y1="26" x2="75.3" y2="230" stroke="var(--line)" stroke-width="0.5"/>
+<line x1="109.0" y1="26" x2="109.0" y2="230" stroke="var(--line)" stroke-width="0.5"/>
+<line x1="142.7" y1="26" x2="142.7" y2="230" stroke="var(--line)" stroke-width="1"/>
+<line x1="176.3" y1="26" x2="176.3" y2="230" stroke="var(--line)" stroke-width="0.5"/>
+<line x1="210.0" y1="26" x2="210.0" y2="230" stroke="var(--line)" stroke-width="0.5"/>
+<line x1="243.7" y1="26" x2="243.7" y2="230" stroke="var(--line)" stroke-width="0.5"/>
+<line x1="277.3" y1="26" x2="277.3" y2="230" stroke="var(--line)" stroke-width="1"/>
+<line x1="311.0" y1="26" x2="311.0" y2="230" stroke="var(--line)" stroke-width="0.5"/>
+<line x1="344.7" y1="26" x2="344.7" y2="230" stroke="var(--line)" stroke-width="0.5"/>
+<line x1="378.3" y1="26" x2="378.3" y2="230" stroke="var(--line)" stroke-width="0.5"/>
+<line x1="412.0" y1="26" x2="412.0" y2="230" stroke="var(--line)" stroke-width="1"/>
+<line x1="142.7" y1="14" x2="142.7" y2="230" stroke="var(--ink-3)" stroke-dasharray="2 2"/>
+<text x="146.7" y="22" class="lbl">chorus</text>
+<text x="8" y="22" class="lbl">b</text>
+<rect x="8.0" y="89.9" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="8.0" y="85.8" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="8.0" y="69.4" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="8.0" y="57.1" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="41.7" y="85.8" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="41.7" y="77.6" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="41.7" y="61.2" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="41.7" y="48.9" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="75.3" y="89.9" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="75.3" y="77.6" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="75.3" y="61.2" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="75.3" y="57.1" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="109.0" y="89.9" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="109.0" y="77.6" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="109.0" y="69.4" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="109.0" y="57.1" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="142.7" y="89.9" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="142.7" y="77.6" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="142.7" y="69.4" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="142.7" y="53.0" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="176.3" y="89.9" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="176.3" y="73.5" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="176.3" y="61.2" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="176.3" y="48.9" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="210.0" y="89.9" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="210.0" y="85.8" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="210.0" y="73.5" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="210.0" y="57.1" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="243.7" y="98.0" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="243.7" y="81.7" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="243.7" y="69.4" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="243.7" y="53.0" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="277.3" y="89.9" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="277.3" y="77.6" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="277.3" y="69.4" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="277.3" y="53.0" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="311.0" y="89.9" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="311.0" y="73.5" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="311.0" y="61.2" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="311.0" y="48.9" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="344.7" y="89.9" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="344.7" y="85.8" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="344.7" y="73.5" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="344.7" y="57.1" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="378.3" y="98.0" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="378.3" y="81.7" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="378.3" y="69.4" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="378.3" y="53.0" width="33.1" height="3.3" rx="0.8" fill="var(--ink-3)" fill-opacity="0.45"/>
+<rect x="8.0" y="184.0" width="32.2" height="3.3" rx="0.8" fill="var(--ink-2)" fill-opacity="0.85"/>
+<rect x="41.7" y="175.8" width="32.2" height="3.3" rx="0.8" fill="var(--ink-2)" fill-opacity="0.85"/>
+<rect x="75.3" y="155.3" width="32.2" height="3.3" rx="0.8" fill="var(--ink-2)" fill-opacity="0.85"/>
+<rect x="109.0" y="167.6" width="32.2" height="3.3" rx="0.8" fill="var(--ink-2)" fill-opacity="0.85"/>
+<rect x="142.7" y="167.6" width="32.2" height="3.3" rx="0.8" fill="var(--ink-2)" fill-opacity="0.85"/>
+<rect x="176.3" y="188.1" width="32.2" height="3.3" rx="0.8" fill="var(--ink-2)" fill-opacity="0.85"/>
+<rect x="210.0" y="184.0" width="32.2" height="3.3" rx="0.8" fill="var(--ink-2)" fill-opacity="0.85"/>
+<rect x="243.7" y="196.3" width="32.2" height="3.3" rx="0.8" fill="var(--ink-2)" fill-opacity="0.85"/>
+<rect x="277.3" y="167.6" width="32.2" height="3.3" rx="0.8" fill="var(--ink-2)" fill-opacity="0.85"/>
+<rect x="311.0" y="188.1" width="32.2" height="3.3" rx="0.8" fill="var(--ink-2)" fill-opacity="0.85"/>
+<rect x="344.7" y="184.0" width="32.2" height="3.3" rx="0.8" fill="var(--ink-2)" fill-opacity="0.85"/>
+<rect x="378.3" y="196.3" width="32.2" height="3.3" rx="0.8" fill="var(--ink-2)" fill-opacity="0.85"/>
+<rect x="8.0" y="57.1" width="7.1" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="16.4" y="48.9" width="7.1" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="24.8" y="40.7" width="14.9" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="41.7" y="36.6" width="14.9" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="75.3" y="40.7" width="7.1" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="83.8" y="40.7" width="7.1" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="92.2" y="48.9" width="14.9" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="109.0" y="69.4" width="14.9" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="142.7" y="40.7" width="7.1" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="151.1" y="40.7" width="7.1" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="159.5" y="53.0" width="14.9" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="176.3" y="61.2" width="14.9" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="210.0" y="28.5" width="7.1" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="218.4" y="36.6" width="7.1" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="226.8" y="40.7" width="14.9" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="243.7" y="48.9" width="14.9" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="277.3" y="57.1" width="7.1" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="285.8" y="53.0" width="7.1" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="294.2" y="40.7" width="14.9" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="311.0" y="40.7" width="14.9" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="344.7" y="36.6" width="7.1" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="353.1" y="40.7" width="7.1" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="361.5" y="48.9" width="14.9" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="378.3" y="69.4" width="14.9" height="3.3" rx="0.8" fill="var(--accent)" fill-opacity="1"/>
+<rect x="8.0" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="8.0" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="12.9" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="16.4" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="16.4" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="21.3" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="24.8" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="29.7" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="29.7" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="33.2" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="33.2" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="38.1" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="41.7" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="41.7" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="46.5" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="50.1" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="50.1" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="55.0" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="58.5" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="63.4" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="63.4" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="66.9" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="66.9" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="71.8" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="75.3" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="75.3" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="80.2" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="83.8" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="83.8" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="88.6" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="92.2" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="97.0" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="97.0" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="100.6" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="100.6" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="105.5" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="109.0" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="109.0" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="113.9" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="117.4" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="117.4" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="122.3" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="125.8" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="130.7" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="130.7" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="134.2" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="134.2" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="139.1" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="142.7" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="142.7" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="147.5" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="151.1" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="151.1" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="156.0" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="159.5" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="164.4" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="164.4" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="167.9" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="167.9" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="172.8" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="176.3" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="176.3" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="181.2" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="184.8" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="184.8" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="189.6" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="193.2" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="198.0" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="198.0" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="201.6" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="201.6" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="206.5" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="210.0" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="210.0" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="214.9" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="218.4" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="218.4" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="223.3" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="226.8" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="231.7" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="231.7" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="235.2" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="235.2" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="240.1" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="243.7" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="243.7" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="248.5" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="252.1" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="252.1" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="257.0" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="260.5" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="265.4" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="265.4" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="268.9" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="268.9" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="273.8" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="277.3" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="277.3" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="282.2" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="285.8" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="285.8" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="290.6" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="294.2" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="299.0" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="299.0" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="302.6" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="302.6" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="307.5" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="311.0" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="311.0" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="315.9" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="319.4" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="319.4" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="324.3" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="327.8" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="332.7" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="332.7" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="336.2" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="336.2" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="341.1" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="344.7" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="344.7" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="349.5" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="353.1" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="353.1" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="358.0" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="361.5" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="366.4" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="366.4" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="369.9" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="369.9" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="374.8" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="378.3" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="378.3" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="383.2" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="386.8" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="386.8" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="391.6" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="395.2" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="400.0" y="222.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="400.0" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="403.6" y="215.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="403.6" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<rect x="408.5" y="208.0" width="1.6" height="5" fill="var(--ink-3)"/>
+<text x="8" y="248" class="lbl">bars 33–44 · 80 BPM · D minor → D major chorus</text>
+</svg></div></div>
+          <figcaption><b>&ldquo;Rainy Window,&rdquo; from the prompt &ldquo;lo-fi beat in D minor, 80 BPM, sad but hopeful.&rdquo;</b> The end of the B section into the chorus, which lifts to D major. Melody in green, then chords, bass and drums. Notes from a real eval run.</figcaption>
+        </figure>
+      </article>
 
       <article class="project">
         <div>
@@ -315,7 +586,7 @@ figcaption b { color: var(--ink-2); font-weight: 500; }
     <div class="wrap">
       <div class="sec-head"><h2>Experience</h2><span>Bay Area · open to relocation</span></div>
       <ol class="roles">
-        <li><span class="yr">2026 – now</span><span class="role"><b>Healthcare Data Scientist</b><span>Xelay Acumen</span></span><span class="what">Data science for healthcare strategy work, including Medicare Advantage data. Led a cross-functional analysis project within two months of joining.</span></li>
+        <li><span class="yr">2026 – now</span><span class="role"><b>Healthcare Data Scientist</b><span>Xelay Acumen</span></span><span class="what">Team lead on AI automation projects (autograders and AI agents) estimated at $109K a year in value. Also builds clinical calculators for dosing and cardiovascular risk.</span></li>
         <li><span class="yr">Jan – Jun 2026</span><span class="role"><b>Business Data Scientist</b><span>TSS Rhea</span></span><span class="what">Forecasting and ML prediction models for revenue-to-profit scaling, run on SageMaker.</span></li>
         <li><span class="yr">2025 – 2026</span><span class="role"><b>Data Scientist Intern</b><span>Omnium CPG</span></span><span class="what">Promotion baseline forecasting and A/B tests that informed $5M+ in client investment decisions.</span></li>
         <li><span class="yr">2025 – 2026</span><span class="role"><b>Research Assistant</b><span>UC Berkeley</span></span><span class="what">Boltzmann machines on quantum-annealer hardware graphs.</span></li>
